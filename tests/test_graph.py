@@ -130,3 +130,23 @@ def test_location_falls_back_to_request_text_and_provisional_notes_are_not_kept(
                         lambda schema, msgs: IntakeResult(role=None, role_question="Which discipline?"))
     out = nodes.intake({"request": "Engineer, Texas"})
     assert out["questions"] == ["Which discipline?"] and out["run_notes"] == []
+
+
+def test_every_planned_title_is_searched_even_if_model_calls_the_tool_once(brain, api):
+    brain.tool_calls = lambda messages: [{"name": "search_jobs", "id": "c0",
+                                          "args": {"what": "Data Analyst", "results_wanted": 20}}]
+    fake = api({"Bangalore": 200})
+    _, _, out = run("Data Analyst, Bangalore")
+    assert {c["what"] for c in fake.calls} == {"Data Analyst", "Business Analyst"}
+    assert out["brief"]["run_notes"]["postings_fetched"] >= 100
+    notes = out["brief"]["run_notes"]["assumptions"]
+    assert any("remaining titles were searched directly" in n for n in notes)
+    assert any(n.startswith("Search 'Data Analyst'") for n in notes)
+
+
+def test_main_title_is_not_starved_by_splitting_the_target(brain, api):
+    fake = api({"Bangalore": 213})
+    _, _, out = run("Data Analyst, Bangalore")
+    assert out["plan"]["target_postings"] == 100
+    assert out["brief"]["run_notes"]["postings_fetched"] >= 200   # up to 100 per title, 2 titles
+    assert out["brief"]["run_notes"]["postings_analysed"] >= 100

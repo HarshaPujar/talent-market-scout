@@ -73,8 +73,8 @@ class FakeModel:
 
 class FakeAdzuna:
     """Fake requests.get. `supply` maps a 'where' value ('' for country-wide) to postings available per query."""
-    def __init__(self, supply, status=200):
-        self.supply, self.status, self.calls = supply, status, []
+    def __init__(self, supply, status=200, page_size=50):
+        self.supply, self.status, self.calls, self.page_size = supply, status, [], page_size
 
     def __call__(self, url, params=None, timeout=None):
         self.calls.append(dict(params))
@@ -84,11 +84,11 @@ class FakeAdzuna:
         resp.status_code = self.status
         total = self.supply.get(params.get("where", ""), 0)
         page = int(url.rsplit("/", 1)[1])
-        start = (page - 1) * 50
+        start = (page - 1) * self.page_size
         what = params["what"]
         now = datetime.now(timezone.utc)
         results = []
-        for i in range(start, min(start + 50, total)):
+        for i in range(start, min(start + self.page_size, total)):
             # postings are 'Data Analyst'-style titles; ids overlap across variants to test dedupe
             title = f"{what.title()} (Team {i})"
             salary = {}
@@ -123,8 +123,8 @@ def brain(env, monkeypatch):
 
 @pytest.fixture
 def api(monkeypatch):
-    def install(supply, status=200):
-        fake = FakeAdzuna(supply, status)
+    def install(supply, status=200, page_size=50):
+        fake = FakeAdzuna(supply, status, page_size)
         monkeypatch.setattr("scout.tools.requests.get", fake)
         return fake
     return install

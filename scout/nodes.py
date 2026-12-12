@@ -5,7 +5,8 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.types import Send, interrupt
 
 from . import config, prompts
-from .analysis import build_brief, compute_stats, dedupe, is_relevant, render_markdown
+from .analysis import (build_brief, compute_stats, dedupe, is_relevant, render_markdown,
+                       stats_for_llm)
 from .llm import LLMError, get_model, structured_invoke
 from .schemas import BatchSkills, BriefDraft, IntakeResult, SearchPlan, TitleVariants
 from .tools import search_jobs
@@ -87,7 +88,7 @@ def plan(state: dict) -> dict:
     titles = list(dict.fromkeys([state["role"], *[t.strip() for t in p.title_variants if t.strip()]]))[:5]
     plan_dict = {"title_variants": titles, "location_query": p.location_query.strip(), "country": country,
                  "max_days_old": min(max(p.max_days_old, 7), 365),
-                 "target_postings": min(max(p.target_postings, 20), 400)}
+                 "target_postings": config.DEFAULT_TARGET}   # set by code, not the LLM, so coverage is consistent
     if state.get("currency") and state["currency"].upper() != config.COUNTRY_CURRENCY[country]:
         notes.append(f"Requested currency {state['currency'].upper()} but postings are in "
                      f"{config.COUNTRY_CURRENCY[country]}; no FX conversion applied.")
@@ -117,38 +118,46 @@ def approve_plan(state: dict) -> dict:
 
 
 # =============================================================== 3. fetch (tool calling) + retry loop
-def _default_calls(pl: dict) -> list[dict]:
-    per = max(10, pl["target_postings"] // max(len(pl["title_variants"]), 1))
-    return [{"what": t, "results_wanted": min(per, 200)} for t in pl["title_variants"]]
-
-
 def fetch(state: dict) -> dict:
-    """The MODEL decides how to call the search_jobs tool; we execute the calls, clamping the
-    arguments the plan owns (country, location, recency) so a bad tool call cannot go off-plan."""
+    """The MODEL decides how to call the search_jobs tool; we execute the calls. Two guard rails:
+    (1) the arguments the plan owns (country, location, recency) are forced, and
+    (2) every title in the plan is searched, even if the model only called the tool for some of them."""
     pl, notes, errors = state["plan"], [], []
     calls: list[dict] = []
     try:
         model = get_model().bind_tools([search_jobs])
-        ai = model.invoke([SystemMessage(prompts.FETCH_SYS),
-                           HumanMessage(json.dumps(pl))])
-        calls = [tc["args"] for tc in (ai.tool_calls or [])]
+        ai = model.invoke([SystemMessage(prompts.FETCH_SYS), HumanMessage(json.dumps(pl))])
+        calls = [dict(tc["args"]) for tc in (ai.tool_calls or [])]
     except Exception as e:  # noqa: BLE001
         notes.append(f"Tool-calling model failed ({type(e).__name__}); called the search tool directly.")
-    if not calls:
-        calls = _default_calls(pl)
-        if not any("called the search tool directly" in n for n in notes):
-            notes.append("Model made no tool calls; called the search tool directly from the plan.")
+    model_calls = len(calls)
+    asked = {str(c.get("what", "")).strip().lower() for c in calls}
+    missing = [t for t in pl["title_variants"] if t.strip().lower() not in asked]
+    calls += [{"what": t} for t in missing]
+    if missing and model_calls:
+        notes.append(f"Model searched {model_calls} of {len(pl['title_variants'])} planned titles; "
+                     "the remaining titles were searched directly from the plan.")
+    elif missing and not any("called the search tool directly" in n for n in notes):
+        notes.append("Model made no tool calls; called the search tool directly from the plan.")
+    calls = calls[: config.MAX_TOOL_CALLS]
+    # Every search may fetch up to the full target: the main title can be large and narrow variants
+    # simply run out of results. Dedupe removes overlaps. (Splitting the target evenly starved the main title.)
+    per_call = max(10, pl["target_postings"])
 
-    per_title = pl["target_postings"] // max(len(pl["title_variants"]), 1)   # code guarantees the target volume
     raw, merged = 0, list(state.get("postings", []))
-    for args in calls[: config.MAX_TOOL_CALLS]:
+    for args in calls:
+        try:
+            wanted = int(args.get("results_wanted") or 0)
+        except (TypeError, ValueError):
+            wanted = 0
         safe = {"what": str(args.get("what") or pl["title_variants"][0]),
                 "where": pl["location_query"], "country": pl["country"],
-                "max_days_old": pl["max_days_old"],
-                "results_wanted": min(max(int(args.get("results_wanted") or 0), per_title, 10), 200)}
+                "max_days_old": pl["max_days_old"], "results_wanted": min(max(wanted, per_call), 200)}
         result = search_jobs.invoke(safe)
         raw += len(result["postings"])
         merged = dedupe(merged, result["postings"])
+        notes.append(f"Search '{safe['what']}' ({safe['where'] or 'country-wide'}, {safe['country']}): "
+                     f"{len(result['postings'])} postings returned, {result.get('total_available', 0)} available.")
         if result.get("error"):
             errors.append(f"Jobs API issue while searching '{safe['what']}': {result['error']}")
 
@@ -238,7 +247,8 @@ def write_brief(state: dict) -> dict:
             draft = structured_invoke(BriefDraft, [
                 SystemMessage(prompts.BRIEF_SYS),
                 HumanMessage(json.dumps({"role": state["role"], "location": state.get("location"),
-                                         "title_variants": state["plan"]["title_variants"], "stats": stats}))])
+                                         "title_variants": state["plan"]["title_variants"],
+                                         "stats": stats_for_llm(stats)}))])
         except LLMError:
             notes.append("Narrative model failed; the brief uses template wording (numbers are unaffected).")
     if stats["relevant"] and stats["relevant"] < config.MIN_POSTINGS:

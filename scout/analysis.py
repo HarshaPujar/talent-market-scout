@@ -3,6 +3,7 @@
 The LLM only (a) extracts skills per posting and (b) phrases the narrative. Every NUMBER in the
 brief is computed here from the postings, so it is traceable.
 """
+import json
 import re
 import statistics
 from collections import Counter
@@ -185,6 +186,20 @@ def compute_stats(postings: list[dict], batch_results: list[dict], fetched_raw: 
 
     return {"fetched_raw": fetched_raw, "relevant": n, "analysed": analysed,
             "demand": demand, "compensation": comp, "skills": skills}
+
+
+def stats_for_llm(stats: dict) -> dict:
+    """Copy of the stats where every fraction is a clearly named PERCENT, so the LLM cannot misread
+    0.37 or 1.0 as '0.37%' or '1%'."""
+    out = json.loads(json.dumps(stats))
+    d, c = out["demand"], out["compensation"]
+    for key in ("share_last_7_days", "share_last_30_days"):
+        v = d.pop(key, None)
+        d[key.replace("share_", "percent_")] = None if v is None else round(v * 100)
+    c["disclosure_percent"] = round(c.pop("disclosure_share") * 100)
+    out["skills"] = [{"skill": x["skill"], "postings": x["postings"], "percent_of_postings": round(x["share"] * 100)}
+                     for x in out["skills"]]
+    return out
 
 
 # ---------------------------------------------------------------- confidence + brief

@@ -1,21 +1,27 @@
 # Talent Market Brief: Data Analyst, Bangalore
 
 ## Summary
-In Bangalore, 19 relevant Data Analyst postings are circulating with a median age of 9 days, showing a brisk demand cycle. Compensation data is sparse, with only 2 postings disclosing a median salary of 1,525,000 INR. Power BI and SQL are the most common skills, each appearing in 2 postings, while 17 distinct employers are actively recruiting.
+In Bangalore, there are 66 relevant Data Analyst postings with a median age of 8.5 days, indicating fresh demand. Median annual compensation is INR 1,275,000, though only 9% of listings disclose pay. The most common skill requirement is SQL, appearing in 6 postings.
 
 ## Insights
-- **Demand** (Medium confidence, 19 postings): 19 relevant postings with a median age of 9 days and a 37% share in the last 7 days indicate strong, fast-moving demand.
-- **Compensation** (Low confidence, 2 postings): Only 2 postings disclose pay, with a median of 1,525,000 INR, and a 11% disclosure share.
-- **Skills** (Medium confidence, 19 postings): Power BI and SQL each appear in 2 postings (11% share), while other skills appear in 1 posting each.
-- **Employers** (Medium confidence, 19 postings): 17 distinct employers are posting, with the top 5 (Smiths Detection, Eurofins GSC IT DC, India’s first online school, ascendion, Gururo) contributing 2, 2, 1, 1, and 1 postings respectively.
+- **Demand** (High confidence, 66 postings): 66 relevant postings, 42% posted in the last 7 days and 100% in the last 30 days, with a median age of 8.5 days.
+- **Compensation** (Low confidence, 6 postings): Median annual salary is INR 1,275,000 (p25 INR 1,100,000, p75 INR 1,562,500) and only 9% of postings disclose pay.
+- **Skills** (High confidence, 66 postings): SQL is required in 6 postings (9% of postings), the highest among listed skills.
+- **Employers** (High confidence, 66 postings): 59 distinct employers are hiring, with Eurofins GSC IT DC leading at 3 postings.
 
 ## Recommendations
 - **Suggested job title:** Data Analyst
-- **Salary band (INR, annual):** 1,487,500 - 1,562,500 (median 1,525,000; based on 2 postings that disclose pay)
-- **Lead the job description with:** Power BI (11%), SQL (11%), Power Query (5%), DAX (5%), LIMS (5%), SAP (5%), Databricks (5%), Data engineering (5%)
+- **Salary band (INR, annual):** 1,100,000 - 1,562,500 (median 1,275,000; based on 6 postings that disclose pay)
+- **Lead the job description with:** SQL (9%), Python (5%), Power BI (3%), Cloud (3%), PySpark (3%), Planview (3%), Lab Information Management System (2%), Power Query (2%)
 
 ## Hiring outlook: Competitive
-Multiple employers (17) are posting for a limited number of roles, driving competition for talent.
+High number of employers (59) posting 66 roles creates strong competition for candidates, making pay and job quality key differentiators.
 
 ## Run notes
-- Postings fetched: 20; relevant: 19; analysed for skills: 19; search retries: 0
+- Postings fetched: 117; relevant: 66; analysed for skills: 66; search retries: 0
+- Model searched 1 of 5 planned titles; the remaining titles were searched directly from the plan.
+- Search 'Data Analyst' (Bangalore, in): 100 postings returned, 213 available.
+- Search 'Data Analyst - Entry Level' (Bangalore, in): 0 postings returned, 0 available.
+- Search 'Junior Data Analyst' (Bangalore, in): 3 postings returned, 3 available.
+- Search 'Data Analyst (Analytics)' (Bangalore, in): 8 postings returned, 8 available.
+- Search 'Data Analyst - Business Intelligence' (Bangalore, in): 6 postings returned, 6 available.

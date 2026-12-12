@@ -44,3 +44,13 @@ def test_stats_counts_skill_once_per_posting_and_handles_empty():
     assert s["compensation"]["median"] is None
     empty = compute_stats([], [], 0, "INR")
     assert empty["skills"] == [] and empty["demand"]["top_employers"] == []
+
+
+def test_stats_for_llm_uses_unambiguous_percentages():
+    from scout.analysis import stats_for_llm
+    stats = compute_stats([{"id": "a", "title": "t", "company": "A", "created": "2026-12-10T00:00:00Z"}],
+                          [{"ok": True, "n": 1, "skills": {"a": ["SQL"]}}], 1, "INR")
+    out = stats_for_llm(stats)
+    assert out["demand"]["percent_last_30_days"] == 100 and "share_last_30_days" not in out["demand"]
+    assert out["compensation"]["disclosure_percent"] == 0
+    assert out["skills"][0]["percent_of_postings"] == 100

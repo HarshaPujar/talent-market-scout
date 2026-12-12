@@ -1,31 +1,31 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "In Bangalore, 19 relevant Data Analyst postings are circulating with a median age of 9 days, showing a brisk demand cycle. Compensation data is sparse, with only 2 postings disclosing a median salary of 1,525,000 INR. Power BI and SQL are the most common skills, each appearing in 2 postings, while 17 distinct employers are actively recruiting.",
+  "summary": "In Bangalore, there are 66 relevant Data Analyst postings with a median age of 8.5 days, indicating fresh demand. Median annual compensation is INR 1,275,000, though only 9% of listings disclose pay. The most common skill requirement is SQL, appearing in 6 postings.",
   "insights": [
     {
       "topic": "demand",
-      "finding": "19 relevant postings with a median age of 9 days and a 37% share in the last 7 days indicate strong, fast-moving demand.",
-      "confidence": "Medium",
-      "postings_behind": 19
+      "finding": "66 relevant postings, 42% posted in the last 7 days and 100% in the last 30 days, with a median age of 8.5 days.",
+      "confidence": "High",
+      "postings_behind": 66
     },
     {
       "topic": "compensation",
-      "finding": "Only 2 postings disclose pay, with a median of 1,525,000 INR, and a 11% disclosure share.",
+      "finding": "Median annual salary is INR 1,275,000 (p25 INR 1,100,000, p75 INR 1,562,500) and only 9% of postings disclose pay.",
       "confidence": "Low",
-      "postings_behind": 2
+      "postings_behind": 6
     },
     {
       "topic": "skills",
-      "finding": "Power BI and SQL each appear in 2 postings (11% share), while other skills appear in 1 posting each.",
-      "confidence": "Medium",
-      "postings_behind": 19
+      "finding": "SQL is required in 6 postings (9% of postings), the highest among listed skills.",
+      "confidence": "High",
+      "postings_behind": 66
     },
     {
       "topic": "employers",
-      "finding": "17 distinct employers are posting, with the top 5 (Smiths Detection, Eurofins GSC IT DC, India’s first online school, ascendion, Gururo) contributing 2, 2, 1, 1, and 1 postings respectively.",
-      "confidence": "Medium",
-      "postings_behind": 19
+      "finding": "59 distinct employers are hiring, with Eurofins GSC IT DC leading at 3 postings.",
+      "confidence": "High",
+      "postings_behind": 66
     }
   ],
   "recommendations": {
@@ -33,64 +33,71 @@
     "salary_band": {
       "currency": "INR",
       "period": "annual",
-      "low": 1487500,
-      "median": 1525000,
+      "low": 1100000,
+      "median": 1275000,
       "high": 1562500,
-      "postings_with_pay": 2
+      "postings_with_pay": 6
     },
     "top_skills": [
       {
-        "skill": "Power BI",
-        "postings": 2,
-        "share": 0.11
+        "skill": "SQL",
+        "postings": 6,
+        "share": 0.09
       },
       {
-        "skill": "SQL",
+        "skill": "Python",
+        "postings": 3,
+        "share": 0.05
+      },
+      {
+        "skill": "Power BI",
         "postings": 2,
-        "share": 0.11
+        "share": 0.03
+      },
+      {
+        "skill": "Cloud",
+        "postings": 2,
+        "share": 0.03
+      },
+      {
+        "skill": "PySpark",
+        "postings": 2,
+        "share": 0.03
+      },
+      {
+        "skill": "Planview",
+        "postings": 2,
+        "share": 0.03
+      },
+      {
+        "skill": "Lab Information Management System",
+        "postings": 1,
+        "share": 0.02
       },
       {
         "skill": "Power Query",
         "postings": 1,
-        "share": 0.05
-      },
-      {
-        "skill": "DAX",
-        "postings": 1,
-        "share": 0.05
-      },
-      {
-        "skill": "LIMS",
-        "postings": 1,
-        "share": 0.05
-      },
-      {
-        "skill": "SAP",
-        "postings": 1,
-        "share": 0.05
-      },
-      {
-        "skill": "Databricks",
-        "postings": 1,
-        "share": 0.05
-      },
-      {
-        "skill": "Data engineering",
-        "postings": 1,
-        "share": 0.05
+        "share": 0.02
       }
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Multiple employers (17) are posting for a limited number of roles, driving competition for talent."
+    "reason": "High number of employers (59) posting 66 roles creates strong competition for candidates, making pay and job quality key differentiators."
   },
   "run_notes": {
     "questions_and_answers": [],
-    "postings_fetched": 20,
-    "postings_relevant": 19,
-    "postings_analysed": 19,
+    "postings_fetched": 117,
+    "postings_relevant": 66,
+    "postings_analysed": 66,
     "search_retries": 0,
-    "assumptions": []
+    "assumptions": [
+      "Model searched 1 of 5 planned titles; the remaining titles were searched directly from the plan.",
+      "Search 'Data Analyst' (Bangalore, in): 100 postings returned, 213 available.",
+      "Search 'Data Analyst - Entry Level' (Bangalore, in): 0 postings returned, 0 available.",
+      "Search 'Junior Data Analyst' (Bangalore, in): 3 postings returned, 3 available.",
+      "Search 'Data Analyst (Analytics)' (Bangalore, in): 8 postings returned, 8 available.",
+      "Search 'Data Analyst - Business Intelligence' (Bangalore, in): 6 postings returned, 6 available."
+    ]
   }
 }

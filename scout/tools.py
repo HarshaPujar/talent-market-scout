@@ -1,5 +1,4 @@
 """Jobs API exposed as a LangChain tool (Adzuna). Handles pagination, retries and errors."""
-import math
 import os
 import time
 
@@ -9,6 +8,7 @@ from pydantic import BaseModel, Field
 
 BASE_URL = "https://api.adzuna.com/v1/api/jobs"
 PAGE_SIZE = 50
+MAX_PAGES = 8   # hard cap on API calls per search (free-tier rate limits)
 
 
 class JobsAPIError(RuntimeError):
@@ -78,7 +78,7 @@ def search_jobs(what: str, where: str = "", country: str = "in",
     postings: list[dict] = []
     total, error = 0, None
     try:
-        for page in range(1, math.ceil(results_wanted / PAGE_SIZE) + 1):
+        for page in range(1, MAX_PAGES + 1):
             params = {"app_id": app_id, "app_key": app_key, "what": what,
                       "results_per_page": PAGE_SIZE, "max_days_old": max_days_old}
             if where:
@@ -86,8 +86,12 @@ def search_jobs(what: str, where: str = "", country: str = "in",
             data = _get_with_retry(f"{BASE_URL}/{country}/search/{page}", params)
             total = data.get("count", total)
             results = data.get("results", [])
+            if not results:                       # no more pages
+                break
             postings.extend(_normalise(r) for r in results)
-            if len(results) < PAGE_SIZE:
+            # The API may return fewer rows per page than we ask for, so we stop on the
+            # NUMBER collected, not on a short page.
+            if len(postings) >= results_wanted or (total and len(postings) >= total):
                 break
             time.sleep(0.3)  # be polite to the free tier
     except JobsAPIError as e:

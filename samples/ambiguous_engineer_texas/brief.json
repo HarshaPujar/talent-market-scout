@@ -1,31 +1,31 @@
 {
   "role": "Software Engineer",
   "location": "Texas",
-  "summary": "In Texas, there are 19 relevant Software Engineer postings with a median age of just 4 days, indicating fresh demand. Compensation is strong, with a median annual salary of $194,000 and a 32% pay disclosure rate. Key skill needs include full‑stack, back‑end, front‑end, and machine‑learning expertise.",
+  "summary": "Texas sees strong demand for Software Engineers, with 379 relevant postings and a median annual salary of $135,000. Hiring activity is brisk, as half of the jobs were posted in the last week, and a wide range of employers are competing for talent.",
   "insights": [
     {
       "topic": "demand",
-      "finding": "19 relevant postings, 68% posted in the last 7 days, median age 4 days, from 7 distinct employers.",
-      "confidence": "Medium",
-      "postings_behind": 19
+      "finding": "There are 379 relevant postings, and 46% of them were posted in the last 7 days.",
+      "confidence": "High",
+      "postings_behind": 379
     },
     {
       "topic": "compensation",
-      "finding": "Median salary $194,000 (p25 $188,000, p75 $222,500) with pay disclosed in 32% of postings.",
-      "confidence": "Low",
-      "postings_behind": 6
+      "finding": "Median compensation is $135,000, with the 25th percentile at $114,200 and the 75th percentile at $168,750; only 17% of postings disclose pay.",
+      "confidence": "Medium",
+      "postings_behind": 63
     },
     {
       "topic": "skills",
-      "finding": "Full‑stack appears in 5 postings (26% share), while back‑end, front‑end, machine learning and DevOps each appear in 4 postings (21% share).",
-      "confidence": "Medium",
-      "postings_behind": 19
+      "finding": "C++ appears in 6 postings (4% of postings), while REST APIs, Python, Linux, AI, and Database Management each appear in 4–5 postings (3–4%).",
+      "confidence": "High",
+      "postings_behind": 139
     },
     {
       "topic": "employers",
-      "finding": "7 distinct employers; top firms IBM and DataAnnotation each have 4 postings.",
-      "confidence": "Medium",
-      "postings_behind": 19
+      "finding": "196 distinct employers are hiring, with the top two (DataAnnotation and Elastic) each posting 24 jobs.",
+      "confidence": "High",
+      "postings_behind": 379
     }
   ],
   "recommendations": {
@@ -33,57 +33,57 @@
     "salary_band": {
       "currency": "USD",
       "period": "annual",
-      "low": 188000,
-      "median": 194000,
-      "high": 222500,
-      "postings_with_pay": 6
+      "low": 114200,
+      "median": 135000,
+      "high": 168750,
+      "postings_with_pay": 63
     },
     "top_skills": [
       {
-        "skill": "Full-stack",
+        "skill": "C++",
+        "postings": 6,
+        "share": 0.04
+      },
+      {
+        "skill": "REST APIs",
         "postings": 5,
-        "share": 0.26
+        "share": 0.04
       },
       {
-        "skill": "Back-end",
+        "skill": "Python",
         "postings": 4,
-        "share": 0.21
+        "share": 0.03
       },
       {
-        "skill": "Front-end",
+        "skill": "Linux",
         "postings": 4,
-        "share": 0.21
+        "share": 0.03
       },
       {
-        "skill": "Machine Learning",
+        "skill": "AI",
         "postings": 4,
-        "share": 0.21
+        "share": 0.03
       },
       {
-        "skill": "DevOps",
+        "skill": "Database Management",
         "postings": 4,
-        "share": 0.21
+        "share": 0.03
       },
       {
-        "skill": "Confluent",
-        "postings": 2,
-        "share": 0.11
+        "skill": "JavaScript",
+        "postings": 3,
+        "share": 0.02
       },
       {
-        "skill": "Mobile",
-        "postings": 2,
-        "share": 0.11
-      },
-      {
-        "skill": "TypeScript",
-        "postings": 1,
-        "share": 0.05
+        "skill": ".Net",
+        "postings": 3,
+        "share": 0.02
       }
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "Multiple employers are actively hiring and salaries are high, so attracting talent will require strong offers and employer branding."
+    "reason": "Nearly 200 employers are competing for 379 openings, making pay and job‑ad quality critical to attract candidates."
   },
   "run_notes": {
     "questions_and_answers": [
@@ -96,12 +96,19 @@
         "answer": "Whole state"
       }
     ],
-    "postings_fetched": 20,
-    "postings_relevant": 19,
-    "postings_analysed": 19,
+    "postings_fetched": 500,
+    "postings_relevant": 379,
+    "postings_analysed": 139,
     "search_retries": 0,
     "assumptions": [
-      "13 API-estimated salaries were excluded (not employer-disclosed)."
+      "Model searched 1 of 5 planned titles; the remaining titles were searched directly from the plan.",
+      "Search 'Software Engineer' (Texas, us): 100 postings returned, 4069 available.",
+      "Search 'Software Developer' (Texas, us): 100 postings returned, 4104 available.",
+      "Search 'Backend Engineer' (Texas, us): 100 postings returned, 193 available.",
+      "Search 'Full Stack Engineer' (Texas, us): 100 postings returned, 404 available.",
+      "Search 'Application Engineer' (Texas, us): 100 postings returned, 1903 available.",
+      "6 analysis batch(es) failed (240 postings); their skills are not counted.",
+      "316 API-estimated salaries were excluded (not employer-disclosed)."
     ]
   }
 }

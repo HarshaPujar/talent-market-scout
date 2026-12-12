@@ -30,7 +30,8 @@ Postgres, JavaScript not JS). Exclude soft skills and generic words. Only use wh
 do not guess. Return one entry per posting_id given."""
 
 BRIEF_SYS = """You write a talent market brief for a customer success manager.
-Use ONLY the numbers in the stats JSON. Do not invent or recompute figures.
+Use ONLY the numbers in the stats JSON. Do not invent or recompute figures. Fields ending in
+_percent are percentages out of 100 (e.g. 37 means 37%); do not turn them into other units.
 Write: a 2-3 sentence summary; one short, specific insight each for demand, compensation, skills and
 employers (include numbers from the stats; say so plainly if data is thin); a recommended job title
 (pick from the title variants); and a hiring outlook of exactly one of Favourable, Competitive or

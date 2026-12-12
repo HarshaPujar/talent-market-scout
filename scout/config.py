@@ -9,7 +9,7 @@ MAX_CLARIFY_ROUNDS = 2   # after this many pauses we stop asking and proceed wit
 MAX_RETRIES = 2          # "broaden and fetch again" at most twice (per the spec)
 MIN_POSTINGS = int(os.getenv("MIN_POSTINGS", "15"))   # below this many relevant postings -> broaden
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "40"))       # postings per LLM analysis call
-MAX_TOOL_CALLS = 6       # guard rail on how many search calls the model may make per fetch
+MAX_TOOL_CALLS = 8       # guard rail on how many search calls the model may make per fetch
 DEFAULT_COUNTRY = os.getenv("DEFAULT_COUNTRY", "in")
 DEFAULT_TARGET = 100     # target number of postings per search plan
 
