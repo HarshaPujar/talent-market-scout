@@ -1,0 +1,107 @@
+{
+  "role": "Software Engineer",
+  "location": "Texas",
+  "summary": "In Texas, there are 19 relevant Software Engineer postings with a median age of just 4 days, indicating fresh demand. Compensation is strong, with a median annual salary of $194,000 and a 32% pay disclosure rate. Key skill needs include full‑stack, back‑end, front‑end, and machine‑learning expertise.",
+  "insights": [
+    {
+      "topic": "demand",
+      "finding": "19 relevant postings, 68% posted in the last 7 days, median age 4 days, from 7 distinct employers.",
+      "confidence": "Medium",
+      "postings_behind": 19
+    },
+    {
+      "topic": "compensation",
+      "finding": "Median salary $194,000 (p25 $188,000, p75 $222,500) with pay disclosed in 32% of postings.",
+      "confidence": "Low",
+      "postings_behind": 6
+    },
+    {
+      "topic": "skills",
+      "finding": "Full‑stack appears in 5 postings (26% share), while back‑end, front‑end, machine learning and DevOps each appear in 4 postings (21% share).",
+      "confidence": "Medium",
+      "postings_behind": 19
+    },
+    {
+      "topic": "employers",
+      "finding": "7 distinct employers; top firms IBM and DataAnnotation each have 4 postings.",
+      "confidence": "Medium",
+      "postings_behind": 19
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer",
+    "salary_band": {
+      "currency": "USD",
+      "period": "annual",
+      "low": 188000,
+      "median": 194000,
+      "high": 222500,
+      "postings_with_pay": 6
+    },
+    "top_skills": [
+      {
+        "skill": "Full-stack",
+        "postings": 5,
+        "share": 0.26
+      },
+      {
+        "skill": "Back-end",
+        "postings": 4,
+        "share": 0.21
+      },
+      {
+        "skill": "Front-end",
+        "postings": 4,
+        "share": 0.21
+      },
+      {
+        "skill": "Machine Learning",
+        "postings": 4,
+        "share": 0.21
+      },
+      {
+        "skill": "DevOps",
+        "postings": 4,
+        "share": 0.21
+      },
+      {
+        "skill": "Confluent",
+        "postings": 2,
+        "share": 0.11
+      },
+      {
+        "skill": "Mobile",
+        "postings": 2,
+        "share": 0.11
+      },
+      {
+        "skill": "TypeScript",
+        "postings": 1,
+        "share": 0.05
+      }
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Multiple employers are actively hiring and salaries are high, so attracting talent will require strong offers and employer branding."
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What specific engineering discipline (e.g., software, mechanical, civil) are you looking for?",
+        "answer": "Software"
+      },
+      {
+        "question": "Do you need candidates from a specific city in Texas or any location within the state?",
+        "answer": "Whole state"
+      }
+    ],
+    "postings_fetched": 20,
+    "postings_relevant": 19,
+    "postings_analysed": 19,
+    "search_retries": 0,
+    "assumptions": [
+      "13 API-estimated salaries were excluded (not employer-disclosed)."
+    ]
+  }
+}

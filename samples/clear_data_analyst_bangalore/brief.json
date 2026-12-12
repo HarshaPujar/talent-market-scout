@@ -1,0 +1,96 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "In Bangalore, 19 relevant Data Analyst postings are circulating with a median age of 9 days, showing a brisk demand cycle. Compensation data is sparse, with only 2 postings disclosing a median salary of 1,525,000 INR. Power BI and SQL are the most common skills, each appearing in 2 postings, while 17 distinct employers are actively recruiting.",
+  "insights": [
+    {
+      "topic": "demand",
+      "finding": "19 relevant postings with a median age of 9 days and a 37% share in the last 7 days indicate strong, fast-moving demand.",
+      "confidence": "Medium",
+      "postings_behind": 19
+    },
+    {
+      "topic": "compensation",
+      "finding": "Only 2 postings disclose pay, with a median of 1,525,000 INR, and a 11% disclosure share.",
+      "confidence": "Low",
+      "postings_behind": 2
+    },
+    {
+      "topic": "skills",
+      "finding": "Power BI and SQL each appear in 2 postings (11% share), while other skills appear in 1 posting each.",
+      "confidence": "Medium",
+      "postings_behind": 19
+    },
+    {
+      "topic": "employers",
+      "finding": "17 distinct employers are posting, with the top 5 (Smiths Detection, Eurofins GSC IT DC, India’s first online school, ascendion, Gururo) contributing 2, 2, 1, 1, and 1 postings respectively.",
+      "confidence": "Medium",
+      "postings_behind": 19
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": {
+      "currency": "INR",
+      "period": "annual",
+      "low": 1487500,
+      "median": 1525000,
+      "high": 1562500,
+      "postings_with_pay": 2
+    },
+    "top_skills": [
+      {
+        "skill": "Power BI",
+        "postings": 2,
+        "share": 0.11
+      },
+      {
+        "skill": "SQL",
+        "postings": 2,
+        "share": 0.11
+      },
+      {
+        "skill": "Power Query",
+        "postings": 1,
+        "share": 0.05
+      },
+      {
+        "skill": "DAX",
+        "postings": 1,
+        "share": 0.05
+      },
+      {
+        "skill": "LIMS",
+        "postings": 1,
+        "share": 0.05
+      },
+      {
+        "skill": "SAP",
+        "postings": 1,
+        "share": 0.05
+      },
+      {
+        "skill": "Databricks",
+        "postings": 1,
+        "share": 0.05
+      },
+      {
+        "skill": "Data engineering",
+        "postings": 1,
+        "share": 0.05
+      }
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Multiple employers (17) are posting for a limited number of roles, driving competition for talent."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_fetched": 20,
+    "postings_relevant": 19,
+    "postings_analysed": 19,
+    "search_retries": 0,
+    "assumptions": []
+  }
+}
